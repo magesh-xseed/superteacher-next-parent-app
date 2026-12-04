@@ -61,6 +61,7 @@
       // Prototype: no service worker, so every visit gets the latest build.
       navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister()));
       _flutter.loader.loadEntrypoint({
+        entrypointUrl: 'main.dart.js?v=3086813170',
         onEntrypointLoaded: function(engineInitializer) {
           engineInitializer.initializeEngine({canvasKitBaseUrl: "canvaskit/", useColorEmoji: true}).then(function(appRunner) {
             appRunner.runApp();
