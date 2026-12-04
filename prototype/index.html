@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>SuperTeacher Next · Parent app prototype</title>
+<title>SuperTeacher Next · Simplified parent app prototype</title>
 <script>
   // Phones get the live app full screen; larger screens get it inside a device frame.
   if (Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches) {
@@ -62,7 +62,7 @@ iframe { display: block; width: var(--sw); height: calc(var(--sh) - 44px); borde
 <body>
 <main class="layout">
   <section class="copy">
-    <div class="eyebrow">Parent app · interactive prototype</div>
+    <div class="eyebrow">Simplified parent app · interactive prototype</div>
     <h1><span>SuperTeacher Next:</span> <span>Try the parent app</span></h1>
     <p class="lede">This is the real demo build running in your browser, with sample data. Tap, scroll and type as you would on a phone.</p>
     <dl class="creds">
@@ -71,13 +71,15 @@ iframe { display: block; width: var(--sw); height: calc(var(--sh) - 44px); borde
       <dt>Password</dt><dd>DemoParent123</dd>
     </dl>
     <ul class="tips">
-      <li>Swipe through onboarding, then tap Login.</li>
-      <li>Use the tabs at the bottom: My Child, Homework, Weekly Practice, Learnometer.</li>
+      <li>Log in with the mobile number and OTP above.</li>
+      <li>Home has two cards: Homework and Learnometer.</li>
+      <li>Switch child from the name at the top.</li>
       <li>Your taps are remembered; Start over resets the demo.</li>
     </ul>
     <div class="actions">
       <button class="btn primary" id="reset" type="button">Start over</button>
-      <a class="btn" href="../#launch">Screen-by-screen review</a>
+      <a class="btn" href="../#home">Screen-by-screen review</a>
+      <a class="btn" href="../v1/prototype/">Previous design</a>
     </div>
   </section>
   <div class="stage" id="stage">
