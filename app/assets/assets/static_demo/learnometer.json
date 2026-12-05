@@ -68,25 +68,6 @@
                     "Compare which fruit has the highest and lowest count."
                   ],
                   "tip": "Ask your child to read the chart key before answering.",
-                  "chartKeyGuide": {
-                    "key": "1 Circle = 2 Fruits · Half = 1",
-                    "rows": [
-                      {
-                        "label": "Apples",
-                        "quantity": 6
-                      },
-                      {
-                        "label": "Bananas",
-                        "quantity": 5
-                      },
-                      {
-                        "label": "Oranges",
-                        "quantity": 4
-                      }
-                    ],
-                    "itemsPerSymbol": 2,
-                    "instructions": "Have Aarav count by 2s for every full circle and add 1 for a half circle before answering comparison questions."
-                  },
                   "steps": "Count three kinds of fruit at home. Draw one symbol for every two pieces of fruit and explain what a half symbol means.",
                   "minutes": 15
                 }
