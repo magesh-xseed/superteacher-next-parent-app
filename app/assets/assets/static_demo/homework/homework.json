@@ -11,6 +11,25 @@
           "due": 0,
           "description": "Practise placing and comparing fractions on a number line. Use the worksheet or work in your maths notebook.",
           "worksheet": "fraction-skills-worksheet.png",
+          "learningVideo": "weeklyPractice",
+          "practiceQuestions": [
+            {
+              "prompt": "Choose the greater fraction.",
+              "choices": [
+                "A. 1/4",
+                "B. 3/4"
+              ],
+              "answer": "B. 3/4. It is farther to the right on the number line."
+            },
+            {
+              "prompt": "Mark 2/4 and 1/2 on a number line. What do you notice?",
+              "answer": "Both fractions mark the same point halfway between 0 and 1."
+            },
+            {
+              "prompt": "Which quarter mark comes right after 1/2?",
+              "answer": "3/4. The halfway mark is 2/4, so one more quarter takes you to 3/4."
+            }
+          ],
           "instructions": [
             "Draw a number line from 0 to 1. Divide it into four equal intervals and mark each quarter.",
             "Label 1/4 and 3/4. Write one sentence to explain how the number line shows which fraction is greater.",
@@ -199,6 +218,25 @@
           "due": 0,
           "description": "Practise placing and comparing fractions on a number line. Use the worksheet or work in your maths notebook.",
           "worksheet": "fraction-skills-worksheet.png",
+          "learningVideo": "weeklyPractice",
+          "practiceQuestions": [
+            {
+              "prompt": "Choose the greater fraction.",
+              "choices": [
+                "A. 1/4",
+                "B. 3/4"
+              ],
+              "answer": "B. 3/4. It is farther to the right on the number line."
+            },
+            {
+              "prompt": "Mark 2/4 and 1/2 on a number line. What do you notice?",
+              "answer": "Both fractions mark the same point halfway between 0 and 1."
+            },
+            {
+              "prompt": "Which quarter mark comes right after 1/2?",
+              "answer": "3/4. The halfway mark is 2/4, so one more quarter takes you to 3/4."
+            }
+          ],
           "instructions": [
             "Draw a number line from 0 to 1. Divide it into four equal intervals and mark each quarter.",
             "Label 1/4 and 3/4. Write one sentence to explain how the number line shows which fraction is greater.",

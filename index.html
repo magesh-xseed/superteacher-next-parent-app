@@ -4,539 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<style>body{margin:0}img{max-width:100%}</style>
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.st-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; background: var(--sunk); border: 1px solid var(--line); border-radius: 18px; padding: 6px; max-width: 980px; }
-.st-tabs button { font: inherit; text-align: left; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 12px; border-radius: 13px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.st-tabs button span { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
-.st-tabs button b { font-size: 14px; font-weight: 600; color: var(--ink); }
-.st-tabs button small { font-size: 12px; }
-.st-tabs button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
-.st-tabs button[aria-selected="true"] { background: var(--surface); border-color: color-mix(in srgb, var(--red) 30%, var(--line)); box-shadow: 0 1px 2px rgba(21,20,57,.06); }
-.st-tabs button[aria-selected="true"] span { background: var(--red); color: #fff; border-color: var(--red); }
-.st-tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.st-panel { display: grid; gap: 18px; }
-.st-panel[hidden] { display: none; }
-.st-goals { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
-.st-goals div { display: flex; gap: 10px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
-.st-goals dt { font-size: 12.5px; color: var(--muted); }
-.st-goals dd { margin: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.rule { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 980px; }
-.rule li { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
-.rule b { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.rule span { font-size: 13px; color: var(--muted); }
-.rule .rule-badge { background: var(--warn-soft); border-color: color-mix(in srgb, var(--gold) 40%, var(--line)); }
-.rule .rule-badge b { color: var(--warn); }
-@media (max-width: 760px) {
-  .st-tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
-  .st-tabs button small { display: none; }
-  .st-tabs button span { grid-row: auto; }
-  .rule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-</style></head><body>
-<title>SuperTeacher Next Parent Journey (previous design)</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>SuperTeacher Next · The simplified parent app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
 <style>
-/* Layout: an ink hero with the three daily screens fanned out, a sticky stage nav, then one band per stage with a strip of real captures and a status ledger at the end. */
 :root {
-  --bg: #FBF8F3;
-  --surface: #FFFFFF;
-  --sunk: #F4EFE8;
-  --ink: #151439;
-  --text: #2A2C3B;
-  --muted: #676A7C;
-  --line: #E8E2DA;
-  --red: #CA0000;
-  --red-ink: #A80000;
-  --red-soft: #FCE9E7;
-  --gold: #C99A3B;
-  --lav: #EFE9FB;
-  --ok: #2E7D4F;
-  --ok-soft: #E6F4EA;
-  --warn: #8A5A00;
-  --warn-soft: #FFF3D6;
-  --hero: #151439;
-  --hero-2: #24215A;
-  --hero-text: #E9E7F6;
-  --hero-muted: #ABA8CB;
-  --bezel: #0E0D26;
-  --shadow: 0 1px 2px rgba(21,20,57,.06), 0 18px 40px -18px rgba(21,20,57,.28);
-  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #FBF8F3; --surface: #FFFFFF; --sunk: #F4EFE8; --ink: #151439; --text: #2A2C3B; --muted: #676A7C; --line: #E8E2DA;
+  --red: #CA0000; --red-ink: #A80000; --red-soft: #FCE9E7; --gold: #C99A3B; --lav: #EFE9FB;
+  --hero: #151439; --hero-2: #24215A; --hero-text: #E9E7F6; --hero-muted: #ABA8CB;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --navh: 62px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111022; --surface: #1A1930; --sunk: #15142A; --ink: #F3F1FA; --text: #D9D7E6; --muted: #A09DB6;
-    --line: #2C2A45; --red: #FF7A70; --red-ink: #FF9C94; --red-soft: #3A1C22; --gold: #E2BC6A; --lav: #262246;
-    --ok: #7FD39C; --ok-soft: #17301F; --warn: #F2C266; --warn-soft: #352A14;
-    --hero: #0B0A1C; --hero-2: #1C1A45; --hero-text: #ECEAF8; --hero-muted: #A6A3C6; --bezel: #000;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.7); color-scheme: dark;
-  }
+  :root { --bg: #111022; --surface: #1A1930; --sunk: #15142A; --ink: #F3F1FA; --text: #D9D7E6; --muted: #A09DB6; --line: #2C2A45;
+    --red: #FF7A70; --red-ink: #FF9C94; --red-soft: #3A1C22; --gold: #E2BC6A; --lav: #262246; --hero: #0B0A1C; --hero-2: #1C1A45; color-scheme: dark; }
 }
-:root[data-theme="dark"] {
-  --bg: #111022; --surface: #1A1930; --sunk: #15142A; --ink: #F3F1FA; --text: #D9D7E6; --muted: #A09DB6;
-  --line: #2C2A45; --red: #FF7A70; --red-ink: #FF9C94; --red-soft: #3A1C22; --gold: #E2BC6A; --lav: #262246;
-  --ok: #7FD39C; --ok-soft: #17301F; --warn: #F2C266; --warn-soft: #352A14;
-  --hero: #0B0A1C; --hero-2: #1C1A45; --hero-text: #ECEAF8; --hero-muted: #A6A3C6; --bezel: #000;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.7); color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.6; }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance; margin: 0; font-weight: 600; letter-spacing: -.01em; }
+html { scroll-padding-top: calc(var(--navh) + 24px); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 p { margin: 0; }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
 /* Hero */
-.hero { background: radial-gradient(120% 90% at 85% 10%, var(--hero-2) 0%, var(--hero) 60%); color: var(--hero-text); overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-block: 56px 0; }
-.hero-copy { display: grid; gap: 18px; padding-bottom: 56px; min-width: 0; }
+.hero { background: radial-gradient(120% 90% at 85% 10%, var(--hero-2), var(--hero) 60%); color: var(--hero-text); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 64px; }
+.hero-copy { display: grid; gap: 18px; padding-bottom: 64px; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
-.hero h1 { color: #FFFFFF; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.12; font-weight: 700; max-width: none; }
+.hero h1 { color: #fff; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.12; font-weight: 700; }
 .hero h1 span { display: block; }
-.hero .lede { font-size: 17px; color: var(--hero-muted); max-width: 52ch; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 460px; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
-.fact { display: grid; gap: 0; }
-.fact b { font-family: var(--display); font-size: 26px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.fact span { font-size: 12.5px; color: var(--hero-muted); }
-.fan { position: relative; height: 470px; align-self: end; }
-.fan .phone { position: absolute; width: 210px; bottom: -70px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
-.fan .p1 { left: 4%; transform: rotate(-8deg); bottom: -110px; }
-.fan .p2 { left: 32%; z-index: 2; bottom: -40px; width: 228px; }
-.fan .p3 { left: 62%; transform: rotate(7deg); bottom: -110px; }
+.lede { font-size: 17px; color: var(--hero-muted); max-width: 48ch; }
+.facts { display: flex; gap: 36px; margin-top: 6px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+.facts b { display: block; font: 600 28px/1.2 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 13px; color: var(--hero-muted); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #CA0000; color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(202,0,0,.8); transition: background .2s, transform .2s; }
+.btn:hover { background: #B00000; transform: translateY(-1px); }
+.cta .prev { color: var(--hero-muted); font-size: 13.5px; }
+.cta .prev a { color: #fff; }
+.fan { position: relative; height: 480px; align-self: end; }
+.fan .slot { position: absolute; width: 200px; }
+.fan .p1 { left: 4%; bottom: -120px; transform: rotate(-8deg); }
+.fan .p2 { left: 32%; bottom: -50px; width: 224px; z-index: 2; }
+.fan .p3 { left: 62%; bottom: -120px; transform: rotate(7deg); }
+.fan .phone { box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); }
 
-/* Sticky nav */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+/* Section nav */
+.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav ol { list-style: none; margin: 0; padding: 12px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.nav ol::-webkit-scrollbar { display: none; }
-.nav a { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); transition: background .2s, color .2s, border-color .2s, box-shadow .2s; }
-.nav a span { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); background: var(--sunk); transition: background .2s, color .2s; }
-.nav a:hover { color: var(--ink); border-color: color-mix(in srgb, var(--red) 40%, var(--line)); }
+.nav a { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); transition: .2s; }
+.nav a span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--sunk); }
+.nav a:hover { color: var(--ink); }
 .nav a[aria-current="true"] { background: var(--red-soft); color: var(--red-ink); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
 .nav a[aria-current="true"] span { background: var(--red); color: #fff; }
 
 /* What's new */
-.new { padding-block: 56px 16px; display: grid; gap: 22px; }
-.sec-title { display: grid; gap: 6px; max-width: 68ch; }
-.sec-title h2 { font-size: clamp(22px, 2.6vw, 28px); }
-.sec-title p { color: var(--muted); }
-.grid-new { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-.cell { background: var(--surface); padding: 22px; display: grid; gap: 6px; align-content: start; min-width: 0; }
-.cell .tag { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+.new { padding-block: 64px 8px; display: grid; gap: 20px; }
+.new h2 { font-size: clamp(20px, 2.2vw, 24px); }
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.cell { background: var(--surface); padding: 22px 24px; display: grid; gap: 6px; align-content: start; }
+.tag { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
 .tag-new { background: var(--red-soft); color: var(--red-ink); }
 .tag-upd { background: var(--lav); color: var(--ink); }
 .cell h3 { font-size: 16.5px; margin-top: 6px; }
 .cell p { font-size: 14px; color: var(--muted); }
 
-/* Journey map */
-.map { padding-block: 40px 8px; display: grid; gap: 22px; }
-.chain { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
-.stop { position: relative; padding-right: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.stop .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--red); color: var(--red); font-family: var(--display); font-weight: 600; display: grid; place-items: center; font-size: 14px; position: relative; z-index: 1; }
-.stop.hot .dot { background: var(--red); color: #fff; }
-.stop:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: 40px; right: 4px; height: 1.5px; background: linear-gradient(90deg, var(--red), color-mix(in srgb, var(--red) 25%, transparent)); }
-.stop a { text-decoration: none; }
-.stop a:hover h3 { color: var(--red); }
-.stop h3 { font-size: 15.5px; }
-.stop p { font-size: 13px; color: var(--muted); }
-.mini { display: grid; gap: 5px; }
-.mini a, .mini span { font-size: 12px; padding: 5px 9px; border-radius: 9px; line-height: 1.35; text-decoration: none; }
-.mini b { display: block; font-weight: 600; }
-.m-ok { background: var(--ok-soft); color: var(--ok); }
-.m-new { background: var(--lav); color: var(--ink); }
-.m-warn { background: var(--warn-soft); color: var(--warn); }
-.chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-weight: 500; border: 1px solid var(--line); }
-
-/* Stage bands */
-.stage { padding-block: 64px 8px; display: grid; gap: 22px; scroll-margin-top: 64px; }
-.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: start; }
-.stage-num { font-family: var(--display); font-size: 54px; line-height: .95; font-weight: 600; color: transparent; -webkit-text-stroke: 1.5px var(--red); font-variant-numeric: tabular-nums; grid-row: span 3; min-width: 1.4em; }
+/* Stages */
+.stage { padding-block: 88px 8px; display: grid; gap: 26px; }
+.stage + .stage { border-top: 1px solid var(--line); margin-top: 48px; }
+.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; }
+.stage-num { grid-row: span 3; font: 600 56px/.95 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--red); min-width: 1.4em; }
 .stage-kicker { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
-.stage-head h2 { font-size: clamp(22px, 2.6vw, 28px); }
-.stage-head p { color: var(--muted); max-width: 70ch; }
-.strip { display: flex; gap: 22px; overflow-x: auto; padding: 10px 4px 26px; scroll-snap-type: x proximity; }
+.stage-head h2 { font-size: clamp(24px, 2.8vw, 30px); }
+.stage-head p { color: var(--muted); max-width: 70ch; margin-top: 2px; }
+.group { font-size: 15px; display: flex; gap: 10px; align-items: baseline; margin-top: 8px; }
+.group span { font: 500 12.5px var(--body); color: var(--muted); }
+.strip { display: flex; gap: 30px; overflow-x: auto; padding: 12px 6px 30px; scroll-snap-type: x proximity; }
 .strip::-webkit-scrollbar { height: 6px; }
 .strip::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
-figure { margin: 0; flex: 0 0 232px; display: grid; gap: 12px; align-content: start; scroll-snap-align: start; }
-.phone { width: 100%; max-width: 100%; border-radius: 30px; padding: 5px; background: var(--bezel); box-shadow: var(--shadow); aspect-ratio: 390 / 844; overflow: hidden; }
-.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 25px; background: #fff; }
-.phone.crop { aspect-ratio: auto; }
-.phone.crop img { height: auto; }
-figcaption { display: grid; gap: 3px; font-size: 13.5px; color: var(--muted); padding-inline: 2px; line-height: 1.5; }
-figcaption b { color: var(--ink); font-weight: 600; font-size: 14px; }
-.step { font-variant-numeric: tabular-nums; color: var(--red); font-weight: 600; font-size: 12px; letter-spacing: .04em; }
+figure { margin: 0; flex: 0 0 200px; display: grid; gap: 16px; align-content: start; scroll-snap-align: start; }
+figcaption { display: grid; gap: 3px; font-size: 13.5px; line-height: 1.5; padding-inline: 2px; }
+figcaption b { color: var(--ink); font-size: 14.5px; font-weight: 600; }
+figcaption .why { color: var(--muted); }
+.step { color: var(--red); font-weight: 600; font-size: 12px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.note { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.note h3 { font-size: 15px; }
-.note ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
-.note li::marker { color: var(--red); }
-
-/* Status */
-.status { padding-block: 72px 56px; display: grid; gap: 22px; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
-th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
-tr:last-child td { border-bottom: 0; }
-th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; background: var(--sunk); }
-td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
-.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.p-live { background: var(--ok-soft); color: var(--ok); }
-.p-demo { background: var(--lav); color: var(--ink); }
-.p-todo { background: var(--warn-soft); color: var(--warn); }
-footer { padding-block: 0 48px; color: var(--muted); font-size: 13px; }
-
-@media (max-width: 960px) {
-  .hero .wrap { grid-template-columns: 1fr; }
-  .hero-copy { padding-bottom: 8px; }
-  .fan { height: 360px; max-width: 520px; width: 100%; justify-self: center; }
-  .fan .phone { width: 160px; }
-  .fan .p2 { width: 176px; left: 33%; }
-  .grid-new { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
-  .stop:nth-child(3n)::after { display: none; }
-}
-@media (max-width: 620px) {
-  .grid-new { grid-template-columns: 1fr; }
-  .chain { grid-template-columns: 1fr; gap: 20px; }
-  .stop { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding: 0; }
-  .stop > *:not(.dot) { grid-column: 2; }
-  .stop .dot { grid-row: 1 / span 4; }
-  .stop:not(:last-child)::after, .stop:nth-child(3n)::after { display: block; top: 36px; bottom: -20px; left: 17px; right: auto; width: 1.5px; height: auto; background: var(--red); opacity: .4; }
-  .stage-num { font-size: 38px; grid-row: auto; }
-  .stage-head { grid-template-columns: 1fr; }
-  figure { flex-basis: 200px; }
-  .fan { height: 300px; }
-  .fan .phone { width: 132px; }
-  .fan .p2 { width: 146px; left: 31%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .phone { transition: transform .25s ease; }
-  figure:hover .phone { transform: translateY(-4px); }
-}
-/* Short-form additions */
-.purpose { display: flex; gap: 10px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; max-width: 760px; font-size: 15px; color: var(--ink); }
-.purpose b { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); flex: none; }
-figcaption .why { color: var(--text); }
-.cov h3 { font-size: 15px; padding: 14px 18px 0; }
-.cov td:first-child { white-space: normal; font-weight: 500; color: var(--text); }
-.cov td:nth-child(2) { white-space: nowrap; }
-.cov .fhead td { background: var(--sunk); font-family: var(--display); font-weight: 600; color: var(--ink); font-size: 14.5px; }
-.p-gap { background: var(--red-soft); color: var(--red-ink); }
-
-/* Titanium device frame */
-.phone { position: relative; width: 100%; max-width: 100%; aspect-ratio: auto; padding: 3px; border-radius: 40px; overflow: visible;
-  background: linear-gradient(150deg, #9a978f 0%, #e4e1da 14%, #7b7872 30%, #c9c5be 52%, #6a6762 72%, #d2cec7 88%, #8c8983 100%);
-  box-shadow: 0 0 0 .5px rgba(0,0,0,.35), 0 2px 3px rgba(21,20,57,.12), 0 26px 50px -22px rgba(21,20,57,.45); }
-.phone::before, .phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #6f6c66, #c9c5be); }
-.phone::before { left: -3px; top: 17%; height: 5%; box-shadow: 0 46px 0 0 #8a877f, 0 90px 0 0 #8a877f; }
-.phone::after { right: -3px; top: 25%; height: 10%; }
-.glass { border-radius: 37px; border: 5px solid #0a0a0b; background: #fff; overflow: hidden; display: grid; }
-.glass img { display: block; width: 100%; height: auto; border-radius: 0; background: #fff; object-fit: initial; }
+/* Device frame */
+.phone { position: relative; padding: 3px; border-radius: 40px; background: linear-gradient(150deg, #9a978f, #e4e1da 14%, #7b7872 30%, #c9c5be 52%, #6a6762 72%, #d2cec7 88%, #8c8983); box-shadow: 0 0 0 .5px rgba(0,0,0,.35), 0 26px 50px -22px rgba(21,20,57,.45); }
+.glass { border-radius: 37px; border: 5px solid #0a0a0b; background: #fff; overflow: hidden; }
+.glass img { display: block; width: 100%; height: auto; }
 .sb { height: 34px; padding: 0 22px 0 26px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: #fff; color: #0b0b0c; font: 600 13px/1 -apple-system, "SF Pro Text", var(--body); }
-.island { display: block; width: 32%; max-width: 92px; height: 22px; border-radius: 999px; background: #0a0a0b; justify-self: center; margin-top: 2px; }
-.sb-sys { justify-self: end; display: inline-flex; gap: 4px; align-items: center; }
-.sb-sys svg { height: 10px; width: auto; fill: currentColor; }
-.sb-sys svg:last-child { height: 11px; }
-figure .phone { cursor: zoom-in; }
-figure .phone:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
-.fan .phone { box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); }
+.island { width: 32%; max-width: 92px; height: 22px; border-radius: 999px; background: #0a0a0b; justify-self: center; }
+.sys { justify-self: end; display: inline-flex; gap: 4px; align-items: center; }
+.sys svg { height: 10px; width: auto; fill: currentColor; }
 .fan .glass { border-width: 4px; }
 .fan .sb { height: 26px; font-size: 10px; padding: 0 14px 0 18px; }
 .fan .island { height: 16px; }
-.fan .sb-sys svg { height: 7px; }
+.fan .sys svg { height: 7px; }
+main figure .phone { cursor: zoom-in; }
 
-/* Pacing */
-.stage { padding-block: 112px 16px; gap: 30px; border-top: 1px solid var(--line); margin-top: 40px; }
-.stage-head { row-gap: 10px; }
-.strip { gap: 30px; padding: 14px 8px 34px; }
-figure { flex-basis: 244px; gap: 16px; }
-footer { padding-block: 72px 56px; }
+footer { padding-block: 80px 56px; color: var(--muted); font-size: 13px; }
 
-main > .stage:first-child { border-top: 0; margin-top: 0; padding-top: 80px; }
-
-/* Screen viewer */
+/* Viewer */
 .lb { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: transparent; color: var(--ink); overflow: hidden; }
-.lb::backdrop { background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); }
-.lb[open] { display: block; }
-.lb-zone { position: fixed; top: 0; bottom: 0; width: 50%; z-index: 1; border: 0; margin: 0; background: transparent; color: var(--ink); display: flex; align-items: center; cursor: pointer; padding: 0 max(20px, env(safe-area-inset-left, 0px)); -webkit-tap-highlight-color: transparent; }
-.lb-prev { left: 0; justify-content: flex-start; cursor: w-resize; }
-.lb-next { right: 0; justify-content: flex-end; cursor: e-resize; padding: 0 max(20px, env(safe-area-inset-right, 0px)); }
-.lb-zone:hover.lb-prev { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent), transparent 60%); }
-.lb-zone:hover.lb-next { background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 7%, transparent), transparent 60%); }
-.lb-arrow { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); display: grid; place-items: center; font: 500 22px/1 var(--body); box-shadow: 0 8px 20px -10px rgba(21,20,57,.4); transition: transform .15s; }
-.lb-zone:hover .lb-arrow { transform: scale(1.06); }
-.lb-zone:focus-visible { outline: none; }
-.lb-zone:focus-visible .lb-arrow { outline: 2px solid var(--red); outline-offset: 3px; }
-.lb-stage { position: fixed; inset: 0; z-index: 2; pointer-events: none; display: grid; align-content: center; justify-items: center; gap: 8px;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(8px + env(safe-area-inset-bottom, 0px)); }
-.lb-stage .phone { width: min(480px, calc((100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * .44), 80vw); cursor: default; }
-.lb-cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 8px; text-align: center; max-width: 60ch; font-size: 13.5px; line-height: 1.35; }
-.lb-cap .step { font-size: 12px; }
-.lb-cap b { font-family: var(--display); font-size: 14.5px; font-weight: 600; color: var(--ink); }
-.lb-cap span.why { color: var(--muted); }
-.lb-top { position: fixed; z-index: 3; top: calc(16px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 6px; pointer-events: none; }
-.lb-count { justify-self: start; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; font-size: 12.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-.lb-hint { font-size: 11.5px; color: var(--muted); }
-.lb-hint kbd { font: 600 11px/1 var(--body); padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.lb-close { position: fixed; z-index: 3; top: calc(16px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); height: 42px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 600 13.5px/1 var(--body); box-shadow: 0 8px 20px -10px rgba(21,20,57,.4); }
-.lb-close:hover { border-color: var(--red); color: var(--red); }
-.lb-close:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.lb::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.lb-zone { position: fixed; top: 0; bottom: 0; width: 50%; z-index: 1; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; cursor: pointer; padding: 0 24px; }
+.lb-prev { left: 0; }
+.lb-next { right: 0; justify-content: flex-end; }
+.lb-arrow { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 22px; box-shadow: 0 8px 20px -10px rgba(21,20,57,.4); }
+.lb-stage { position: fixed; inset: 0; z-index: 2; pointer-events: none; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 16px; }
+.lb-stage .phone { width: min(440px, calc((100dvh - 120px) * .44), 82vw); }
+.lb-cap { text-align: center; max-width: min(640px, 92vw); font-size: 13.5px; }
+.lb-cap b { font-family: var(--display); font-size: 15px; margin-left: 6px; }
+.lb-cap .why { display: block; color: var(--muted); margin-top: 2px; }
+.lb-count { position: fixed; z-index: 3; top: 16px; left: 16px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lb-close { position: fixed; z-index: 3; top: 16px; right: 16px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font: 600 13.5px var(--body); }
+.lb-close:hover { color: var(--red); border-color: var(--red); }
+
+@media (min-width: 761px) { .strip { flex-wrap: wrap; overflow: visible; column-gap: 22px; row-gap: 44px; padding-inline: 0; } }
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 8px; }
+  .fan { height: 360px; width: 100%; max-width: 520px; justify-self: center; }
+  .fan .slot { width: 156px; } .fan .p2 { width: 172px; }
+  .cells { grid-template-columns: 1fr; }
+}
 @media (max-width: 620px) {
-  .lb-arrow { display: none; }
-  .lb-zone { padding: 0; }
-  .lb-top { top: calc(12px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 10px; }
-  .lb-hint .keys { display: none; }
-  .lb-hint { font-size: 12px; }
-  .lb-close { top: calc(12px + env(safe-area-inset-top, 0px)); height: 34px; padding: 0 12px 0 10px; font-size: 13px; }
-  .lb-count { height: 34px; }
-  .lb-stage { padding-top: calc(58px + env(safe-area-inset-top, 0px)); padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); align-content: start; }
-  .lb-stage .phone { width: min(86vw, calc((100dvh - 128px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * .44)); }
-  .lb-cap { font-size: 12.5px; padding-inline: 8px; }
-  .lb-cap b { font-size: 13.5px; }
-  .stage { padding-block: 72px 8px; }
+  .stage { padding-top: 64px; }
+  .stage-head { grid-template-columns: 1fr; }
+  .stage-num { grid-row: auto; font-size: 38px; }
   figure { flex-basis: 210px; }
+  .fan { height: 290px; } .fan .slot { width: 128px; } .fan .p2 { width: 142px; left: 31%; }
+  .lb-arrow { display: none; }
+  .lb-stage { align-content: start; padding-top: 64px; }
+  .lb-stage .phone { width: min(84vw, calc((100dvh - 150px) * .44)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lb[open] .lb-stage .phone { animation: lbIn .22s ease-out; }
-  @keyframes lbIn { from { transform: scale(.97); opacity: .4; } to { transform: none; opacity: 1; } }
+  html { scroll-behavior: smooth; }
+  main figure .phone { transition: transform .25s ease; }
+  main figure:hover .phone { transform: translateY(-4px); }
 }
-
-/* Tab jumps: land the section heading just below the sticky tab bar (~67px + 28px). */
-.stage { scroll-margin-top: calc(95px - 112px); }
-main > .stage:first-child { scroll-margin-top: calc(95px - 80px); }
-@media (max-width: 620px) {
-  .stage, main > .stage:first-child { scroll-margin-top: calc(87px - 72px); }
-}
-.hero-cta { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 11px 20px; border-radius: 999px; background: #CA0000; color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(202,0,0,.8); transition: background .2s, transform .2s; }
-.hero-cta:hover { background: #B00000; transform: translateY(-1px); }
-.hero-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 </style>
-<style>
-.purpose { max-width: none; width: fit-content; }
-.purpose span { white-space: nowrap; }
-@media (max-width: 900px) { .purpose span { white-space: normal; } }
-/* Viewer caption: always two rows, step and title, then the description. */
-.lb-cap { display: block; text-align: center; max-width: min(760px, 94vw); }
-.lb-cap .step { margin-right: 8px; }
-.lb-cap b { white-space: nowrap; }
-.lb-cap span.why { display: block; margin-top: 3px; white-space: nowrap; }
-@media (max-width: 620px) { .lb-cap span.why { white-space: normal; } }
-.prev-link { color: var(--hero-muted); font-size: 13.5px; }
-.prev-link a { color: #fff; }
-</style>
-
+</head>
+<body>
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="eyebrow">Parent app · Simplified · December 2026</div>
+      <div class="eyebrow">Parent app · Latest design · December 2026</div>
       <h1><span>SuperTeacher Next:</span> <span>The simplified parent app</span></h1>
-      <p class="lede">One home screen with two things a parent needs: this week’s homework and the child’s Learnometer progress.</p>
+      <p class="lede">One home screen with the two things a parent needs: this week’s homework and the child’s Learnometer progress.</p>
       <div class="facts">
-        <div class="fact"><b>1</b><span>Home screen</span></div>
-        <div class="fact"><b>2</b><span>Core features</span></div>
-        <div class="fact"><b>13</b><span>App screens</span></div>
+        <div><b>1</b><span>Home screen</span></div>
+        <div><b>2</b><span>Core features</span></div>
+        <div><b>23</b><span>App screens</span></div>
       </div>
-      <a class="hero-cta" href="prototype/" target="_blank" rel="noopener">Try the interactive prototype <span aria-hidden="true">→</span></a>
-      <p class="prev-link">Looking for the earlier design? <a href="v1/">See the previous parent journey</a>.</p>
+      <div class="cta">
+        <a class="btn" href="prototype/" target="_blank" rel="noopener">Try the interactive prototype <span aria-hidden="true">→</span></a>
+        <span class="prev">Earlier design: <a href="v1/">previous parent journey</a></span>
+      </div>
     </div>
-    <div class="fan" aria-hidden="true">
-      <div class="phone p1"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/02-homework.jpg" alt="" loading="lazy"></div></div>
-      <div class="phone p2"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/01-home.jpg" alt="" loading="lazy"></div></div>
-      <div class="phone p3"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05-learnometer-report.jpg" alt="" loading="lazy"></div></div>
-    </div>
+    <div class="fan" aria-hidden="true"><div class="slot p1"><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/02-homework.jpg" alt="" loading="lazy" width="390" height="844"></div></div></div><div class="slot p2"><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/01-home.jpg" alt="" loading="lazy" width="390" height="844"></div></div></div><div class="slot p3"><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05-learnometer-report.jpg" alt="" loading="lazy" width="390" height="844"></div></div></div></div>
   </div>
 </section>
 
 <nav class="nav" aria-label="Sections">
-  <div class="wrap">
-    <ol>
-      <li><a href="#signin"><span>01</span>Splash and sign in</a></li>
-      <li><a href="#home"><span>02</span>Home</a></li>
-      <li><a href="#homework"><span>03</span>Homework</a></li>
-      <li><a href="#learnometer"><span>04</span>Learnometer</a></li>
-      <li><a href="#profile"><span>05</span>Profile</a></li>
-    </ol>
-  </div>
+  <div class="wrap"><ol>
+    <li><a href="#signin"><span>01</span>Splash and sign in</a></li>
+<li><a href="#home"><span>02</span>Home</a></li>
+<li><a href="#homework"><span>03</span>Homework</a></li>
+<li><a href="#learnometer"><span>04</span>Learnometer</a></li>
+<li><a href="#profile"><span>05</span>Profile</a></li>
+  </ol></div>
 </nav>
 
+<section class="new wrap" aria-labelledby="new-h">
+  <h2 id="new-h">What’s new in this design</h2>
+  <div class="cells">
+<div class="cell"><span class="tag tag-new">New</span><h3>A complete Profile</h3><p>Nine screens for the parent’s account, app settings, password, credentials and linked children.</p></div>
+<div class="cell"><span class="tag tag-upd">Updated</span><h3>Homework notes</h3><p>Parents leave notes for the teacher on each homework. Notes replace comments.</p></div>
+<div class="cell"><span class="tag tag-upd">Updated</span><h3>Learnometer states</h3><p>Home activities track steps as they are ticked off, and there is a clear screen before the first report.</p></div>
+  </div>
+</section>
+
 <main>
-  <section class="stage wrap" id="signin">
-    <div class="stage-head">
-      <span class="stage-num">01</span>
-      <span class="stage-kicker">First launch</span>
-      <h2>Splash and sign in</h2>
-    </div>
-    <p class="purpose"><b>Purpose</b><span>Open the app, then sign in with a mobile OTP or a password, or create an account.</span></p>
-    <div class="strip">
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-splash.jpg" alt="Splash" loading="lazy"></div></div><figcaption><span class="step">1.1</span><b>Splash</b><span class="why">Shows the brand while the app starts.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-login.jpg" alt="Login" loading="lazy"></div></div><figcaption><span class="step">1.2</span><b>Login</b><span class="why">Mobile number and OTP, with the option to get the OTP on WhatsApp.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-otp.jpg" alt="Enter OTP" loading="lazy"></div></div><figcaption><span class="step">1.3</span><b>Enter OTP</b><span class="why">Enter the 6-digit code; resend after 30 seconds or change the number.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-register.jpg" alt="Sign up" loading="lazy"></div></div><figcaption><span class="step">1.4</span><b>Sign up</b><span class="why">Name, mobile, password and confirm password; opt in to WhatsApp updates.</span></figcaption></figure>
-    </div>
-  </section>
-  <section class="stage wrap" id="home">
-    <div class="stage-head">
-      <span class="stage-num">02</span>
-      <span class="stage-kicker">Start here</span>
-      <h2>Home</h2>
-    </div>
-    <p class="purpose"><b>Purpose</b><span>Pick the child at the top, then choose Homework or Learnometer. Nothing else competes for attention.</span></p>
-    <div class="strip">
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/01-home.jpg" alt="Home" loading="lazy"></div></div><figcaption><span class="step">2.1</span><b>Home</b><span class="why">Two cards: Homework and Learnometer. Switch child from the header.</span></figcaption></figure>
-    </div>
-  </section>
-  <section class="stage wrap" id="homework">
-    <div class="stage-head">
-      <span class="stage-num">03</span>
-      <span class="stage-kicker">Feature 1</span>
-      <h2>Homework</h2>
-    </div>
-    <p class="purpose"><b>Purpose</b><span>Follow the week’s homework, read the teacher’s instructions, and mark it done.</span></p>
-    <div class="strip">
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/02-homework.jpg" alt="Pending homework" loading="lazy"></div></div><figcaption><span class="step">3.1</span><b>Pending homework</b><span class="why">What is still to do this week, with due dates and new teacher updates.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/03-homework-details.jpg" alt="Homework details" loading="lazy"></div></div><figcaption><span class="step">3.2</span><b>Homework details</b><span class="why">The lesson, the homework content and step-by-step instructions.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/03b-homework-attachments.jpg" alt="Attachments and comments" loading="lazy"></div></div><figcaption><span class="step">3.3</span><b>Attachments and comments</b><span class="why">Worksheets and worked examples, and a place to comment.</span></figcaption></figure>
-    </div>
-  </section>
-  <section class="stage wrap" id="learnometer">
-    <div class="stage-head">
-      <span class="stage-num">04</span>
-      <span class="stage-kicker">Feature 2</span>
-      <h2>Learnometer</h2>
-    </div>
-    <p class="purpose"><b>Purpose</b><span>See the latest assessment, where the child needs help, and this month’s home activities.</span></p>
-    <div class="strip">
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05-learnometer-report.jpg" alt="Learnometer report" loading="lazy"></div></div><figcaption><span class="step">4.1</span><b>Learnometer report</b><span class="why">Overall score, level and subject scores from the latest assessment.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05b-learning-gaps.jpg" alt="Learning gaps and home activities" loading="lazy"></div></div><figcaption><span class="step">4.2</span><b>Learning gaps and home activities</b><span class="why">What to practise, plus three short activities to do at home this month.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/06-home-activity.jpg" alt="Home activity" loading="lazy"></div></div><figcaption><span class="step">4.3</span><b>Home activity</b><span class="why">The gap it targets, goal, materials, steps to tick off and a parent tip.</span></figcaption></figure>
-    </div>
-  </section>
-  <section class="stage wrap" id="profile">
-    <div class="stage-head">
-      <span class="stage-num">05</span>
-      <span class="stage-kicker">Account</span>
-      <h2>Profile</h2>
-    </div>
-    <p class="purpose"><b>Purpose</b><span>See the parent’s account at a glance and keep their details up to date.</span></p>
-    <div class="strip">
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07-profile.jpg" alt="Profile" loading="lazy"></div></div><figcaption><span class="step">5.1</span><b>Profile</b><span class="why">My Account, App Settings, Link Family and Log Out in one place.</span></figcaption></figure>
-      <figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07-my-account.jpg" alt="My Account" loading="lazy"></div></div><figcaption><span class="step">5.2</span><b>My Account</b><span class="why">Edit name, date of birth, gender, address, state and pincode.</span></figcaption></figure>
-    </div>
-  </section>
+<section class="stage wrap" id="signin">
+  <header class="stage-head">
+    <span class="stage-num">01</span>
+    <span class="stage-kicker">First launch · 4 screens</span>
+    <h2>Splash and sign in</h2>
+    <p>Open the app, then sign in with a mobile OTP or a password, or create an account.</p>
+  </header>
+  <div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-splash.jpg" alt="Splash" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">1.1</span><b>Splash</b><span class="why">Shows the brand while the app starts.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-login.jpg" alt="Login" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">1.2</span><b>Login</b><span class="why">Mobile number and OTP, with the option to get the OTP on WhatsApp.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-otp.jpg" alt="Enter OTP" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">1.3</span><b>Enter OTP</b><span class="why">Enter the 6-digit code. Resend after 30 seconds or change the number.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/00-register.jpg" alt="Sign up" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">1.4</span><b>Sign up</b><span class="why">Name, mobile and password. Opt in to WhatsApp updates.</span></figcaption></figure></div>
+</section>
+<section class="stage wrap" id="home">
+  <header class="stage-head">
+    <span class="stage-num">02</span>
+    <span class="stage-kicker">Start here · 1 screen</span>
+    <h2>Home</h2>
+    <p>Pick the child at the top, then choose Homework or Learnometer. Nothing else competes for attention.</p>
+  </header>
+  <div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/01-home.jpg" alt="Home" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">2.1</span><b>Home</b><span class="why">Two cards: Homework and Learnometer. Switch child from the header. The initial at the top right opens Profile.</span></figcaption></figure></div>
+</section>
+<section class="stage wrap" id="homework">
+  <header class="stage-head">
+    <span class="stage-num">03</span>
+    <span class="stage-kicker">Feature 1 · 5 screens</span>
+    <h2>Homework</h2>
+    <p>Follow the week’s homework, read the teacher’s instructions, leave a note and mark it done.</p>
+  </header>
+  <div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/02-homework.jpg" alt="Homework list" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">3.1</span><b>Homework list</b><span class="why">Pending, Completed and All tabs, with due dates and new teacher updates.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/03-homework-details.jpg" alt="Homework details" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">3.2</span><b>Homework details</b><span class="why">The lesson, the homework content and step-by-step instructions.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/03b-homework-attachments.jpg" alt="Questions and attachments" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">3.3</span><b>Questions and attachments</b><span class="why">Answers to reveal, worksheets and worked examples, and homework notes.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/04-add-note.jpg" alt="Add a note" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">3.4</span><b>Add a note</b><span class="why">Write a note for the teacher, up to 500 characters.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/04b-homework-notes.jpg" alt="Parent notes" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">3.5</span><b>Parent notes</b><span class="why">Saved notes show with the time. Mark as Done when the work is finished.</span></figcaption></figure></div>
+</section>
+<section class="stage wrap" id="learnometer">
+  <header class="stage-head">
+    <span class="stage-num">04</span>
+    <span class="stage-kicker">Feature 2 · 4 screens</span>
+    <h2>Learnometer</h2>
+    <p>See the latest assessment, where the child needs help, and this month’s home activities.</p>
+  </header>
+  <div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05-learnometer-report.jpg" alt="Learnometer report" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">4.1</span><b>Learnometer report</b><span class="why">Overall score, level and subject scores from the latest assessment.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05b-learning-gaps.jpg" alt="Learning gaps and home activities" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">4.2</span><b>Learning gaps and home activities</b><span class="why">What to practise, plus three short activities to do at home this month.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/06-home-activity.jpg" alt="Home activity" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">4.3</span><b>Home activity</b><span class="why">The gap it targets, goal, materials, steps to tick off and a parent tip.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/05c-no-report.jpg" alt="Before the first report" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">4.4</span><b>Before the first report</b><span class="why">What a parent sees until an assessment is scheduled and a report is published.</span></figcaption></figure></div>
+</section>
+<section class="stage wrap" id="profile">
+  <header class="stage-head">
+    <span class="stage-num">05</span>
+    <span class="stage-kicker">Account · 9 screens</span>
+    <h2>Profile</h2>
+    <p>Keep the parent’s details and settings up to date, and manage the children linked to the account.</p>
+  </header>
+  <h3 class="group">Account and settings <span>6 screens</span></h3>
+<div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07-profile.jpg" alt="Profile" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.1</span><b>Profile</b><span class="why">My Account, App Settings, Link Family and Log Out in one place.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07-my-account.jpg" alt="My Account" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.2</span><b>My Account</b><span class="why">Edit name, date of birth, gender, address, country, state and pincode.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07b-app-settings.jpg" alt="App Settings" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.3</span><b>App Settings</b><span class="why">Dark mode, password, credentials and deleting the account.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07c-change-password.jpg" alt="Change Password" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.4</span><b>Change Password</b><span class="why">New password and confirmation, with show and hide.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07d-credentials.jpg" alt="Credentials" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.5</span><b>Credentials</b><span class="why">The mobile number and email used to sign in. Changes are verified by OTP.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/07e-logout.jpg" alt="Log out" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.6</span><b>Log out</b><span class="why">Confirm before signing out, or cancel.</span></figcaption></figure></div>
+<h3 class="group">Family <span>3 screens</span></h3>
+<div class="strip"><figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/08-link-family.jpg" alt="Link Family" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.7</span><b>Link Family</b><span class="why">Every child linked to the account, with their grade.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/08b-child-profile.jpg" alt="Child’s profile" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.8</span><b>Child’s profile</b><span class="why">Name, date of birth, gender and school placement. The school manages grade and section.</span></figcaption></figure>
+<figure><div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img src="img/08c-link-child.jpg" alt="Link another child" loading="lazy" width="390" height="844"></div></div><figcaption><span class="step">5.9</span><b>Link another child</b><span class="why">Name, date of birth, gender, school, grade and section.</span></figcaption></figure></div>
+</section>
 </main>
 
+<footer class="wrap">Screens are captured from the app with demo data. Tap any screen to view it larger.</footer>
 
 <dialog class="lb" id="lb" aria-label="Screen viewer">
   <button class="lb-zone lb-prev" id="lb-prev" type="button" aria-label="Previous screen"><span class="lb-arrow" aria-hidden="true">←</span></button>
   <button class="lb-zone lb-next" id="lb-next" type="button" aria-label="Next screen"><span class="lb-arrow" aria-hidden="true">→</span></button>
   <div class="lb-stage">
-    <div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span class="sb-time">9:41</span><i class="island"></i><span class="sb-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img id="lb-img" src="" alt=""></div></div>
+    <div class="phone"><div class="glass"><div class="sb" aria-hidden="true"><span>9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><img id="lb-img" src="" alt=""></div></div>
     <div class="lb-cap"><span class="step" id="lb-step"></span><b id="lb-title"></b><span class="why" id="lb-why"></span></div>
   </div>
-  <div class="lb-top"><span class="lb-count" id="lb-count"></span><span class="lb-hint">Tap a side to move<span class="keys"> · <kbd>←</kbd> <kbd>→</kbd></span></span></div>
-  <button class="lb-close" id="lb-close" type="button"><span aria-hidden="true">✕</span>Close</button>
+  <span class="lb-count" id="lb-count"></span>
+  <button class="lb-close" id="lb-close" type="button">✕ Close</button>
 </dialog>
+
 <script>
 (() => {
-  const figs = [...document.querySelectorAll('main figure')];
-  const lb = document.getElementById('lb');
   const $ = (id) => document.getElementById(id);
+  const figs = [...document.querySelectorAll('main figure')];
+  const lb = $('lb');
   let i = 0, opener = null;
-  let cur = figs;
   const show = (n) => {
-    i = (n + cur.length) % cur.length;
-    const f = cur[i], img = f.querySelector('img');
-    $('lb-img').src = img.getAttribute('src');
-    $('lb-img').alt = img.alt;
-    $('lb-step').textContent = f.querySelector('.step')?.textContent || '';
-    $('lb-title').textContent = f.querySelector('figcaption b')?.textContent || '';
-    $('lb-why').textContent = f.querySelector('.why')?.textContent || '';
-    $('lb-count').textContent = (i + 1) + ' / ' + cur.length;
+    i = (n + figs.length) % figs.length;
+    const f = figs[i], img = f.querySelector('img');
+    $('lb-img').src = img.getAttribute('src'); $('lb-img').alt = img.alt;
+    $('lb-step').textContent = f.querySelector('.step').textContent;
+    $('lb-title').textContent = f.querySelector('figcaption b').textContent;
+    $('lb-why').textContent = f.querySelector('.why').textContent;
+    $('lb-count').textContent = (i + 1) + ' / ' + figs.length;
   };
-  const open = (n, el) => {
-    // Step only through screens on show (skips hidden progress-state tabs).
-    cur = figs.filter((f) => f.offsetParent !== null);
-    opener = el; show(cur.indexOf(figs[n]));
-    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
-    $('lb-close').focus();
-  };
-  const close = () => { if (lb.close) lb.close(); else lb.removeAttribute('open'); };
+  const open = (n, el) => { opener = el; show(n); lb.showModal(); $('lb-close').focus(); };
   figs.forEach((f, n) => {
     const p = f.querySelector('.phone');
     p.tabIndex = 0; p.setAttribute('role', 'button');
-    p.setAttribute('aria-label', 'View ' + (f.querySelector('figcaption b')?.textContent || 'screen'));
+    p.setAttribute('aria-label', 'View ' + f.querySelector('figcaption b').textContent);
     p.addEventListener('click', () => open(n, p));
     p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n, p); } });
   });
   $('lb-prev').addEventListener('click', () => show(i - 1));
   $('lb-next').addEventListener('click', () => show(i + 1));
-  $('lb-close').addEventListener('click', close);
-  // Only the Close button closes the viewer.
-  lb.addEventListener('cancel', (e) => e.preventDefault());
+  $('lb-close').addEventListener('click', () => lb.close());
   lb.addEventListener('close', () => opener && opener.focus());
   document.addEventListener('keydown', (e) => {
     if (!lb.open) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
-    else if (e.key === 'Escape') { e.preventDefault(); }
+    if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
   });
   let x0 = null;
   lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) { e.preventDefault(); show(i + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
   });
 
-
-  // Progress-state tabs.
-  const stTabs = [...document.querySelectorAll('.st-tabs [role="tab"]')];
-  const pick = (t, focus) => {
-    stTabs.forEach((b) => {
-      const on = b === t;
-      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) t.focus();
-  };
-  stTabs.forEach((b, n) => {
-    b.addEventListener('click', () => pick(b));
-    b.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); pick(stTabs[(n + d + stTabs.length) % stTabs.length], true); }
-    });
-  });
-
-  // Highlight the tab for the section in view.
+  // Highlight the nav item for the section in view.
   const links = [...document.querySelectorAll('.nav a')];
   const bar = document.querySelector('.nav ol');
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-  const setActive = (id) => {
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
     links.forEach((a) => a.removeAttribute('aria-current'));
-    const a = byId.get(id); if (!a) return;
+    const a = byId.get(en.target.id);
     a.setAttribute('aria-current', 'true');
-    const left = a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2;
-    bar.scrollTo({ left, behavior: 'smooth' });
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-  }
-  setActive('signin');
+    bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  byId.forEach((_, id) => io.observe($(id)));
 })();
 </script>
-
-<footer class="wrap">Demo build, 4 December 2026. Children, schools and scores are sample data. <a href="v1/">Previous design</a>.</footer>
-
-</body></html>
+</body>
+</html>
