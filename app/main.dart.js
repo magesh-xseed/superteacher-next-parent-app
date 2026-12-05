@@ -91247,7 +91247,7 @@ $0(){return this.a.a_l(this.b,this.c.a)},
 $S:0}
 A.aHm.prototype={
 B(a){var s=null,r=t.p
-return A.dG(!0,new A.bP(B.dE,s,s,new A.en(B.fU,A.hT(A.b([this.d,new A.ac(B.aWX,A.L(A.b([A.cTY("View homework",u.dF,0.035,0.89,"Track and complete assignments.",new A.c6b(this),"Homework"),B.aY,A.cTY("View Learnometer",u.b8,0,1,"Results and learning activities.",new A.c6c(this),"Learnometer")],r),B.aD,s,B.i,B.f,B.k),s)],r),s,B.D,s,s,B.F,!1),s),s),!0,B.D,!0,!1)}}
+return A.dG(!0,new A.bP(B.dE,s,s,new A.en(B.fU,A.hT(A.b([this.d,new A.ac(B.aWX,A.L(A.b([A.cTY("View homework",u.dF,0.035,0.93,"Track and complete assignments.",new A.c6b(this),"Homework"),B.aY,A.cTY("View Learnometer",u.b8,0,1,"Results and learning activities.",new A.c6c(this),"Learnometer")],r),B.aD,s,B.i,B.f,B.k),s)],r),s,B.D,s,s,B.F,!1),s),s),!0,B.D,!0,!1)}}
 A.c6b.prototype={
 $0(){return this.a.c.$1(B.Id)},
 $S:0}
