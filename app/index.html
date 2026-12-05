@@ -36,7 +36,7 @@
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "2431008575";
+    const serviceWorkerVersion = "516601431";
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -61,7 +61,7 @@
       // Prototype: no service worker, so every visit gets the latest build.
       navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister()));
       _flutter.loader.loadEntrypoint({
-        entrypointUrl: 'main.dart.js?v=2431008575',
+        entrypointUrl: 'main.dart.js?v=516601431',
         onEntrypointLoaded: function(engineInitializer) {
           engineInitializer.initializeEngine({canvasKitBaseUrl: "canvaskit/", useColorEmoji: true}).then(function(appRunner) {
             appRunner.runApp();
