@@ -8,7 +8,7 @@
 <script>
   // Phones get the live app full screen; larger screens get it inside a device frame.
   if (Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches) {
-    location.replace('../app/?v=516601431');
+    location.replace('../app/?v=2316952208');
   }
 </script>
 <style>
@@ -85,7 +85,7 @@ iframe { display: block; width: var(--sw); height: calc(var(--sh) - 44px); borde
     <div class="device" id="device">
       <div class="glass">
         <div class="sb" aria-hidden="true"><span id="clock">9:41</span><i class="island"></i><span class="sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0z"/><path d="M.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.6" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
-        <iframe id="app" src="../app/?v=516601431" title="SuperTeacher Next parent app" allow="autoplay; fullscreen"></iframe>
+        <iframe id="app" src="../app/?v=2316952208" title="SuperTeacher Next parent app" allow="autoplay; fullscreen"></iframe>
       </div>
     </div>
   </div>
@@ -118,7 +118,7 @@ iframe { display: block; width: var(--sw); height: calc(var(--sh) - 44px); borde
       const dbs = await app.contentWindow.indexedDB.databases?.() || [];
       dbs.forEach((db) => db.name && app.contentWindow.indexedDB.deleteDatabase(db.name));
     } catch (e) { /* storage may be unavailable */ }
-    app.src = '../app/?v=516601431&t=' + Date.now();
+    app.src = '../app/?v=2316952208&t=' + Date.now();
   });
 })();
 </script>
